@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connecting to My Content Studio…</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #181642 0%, #ce2e7a 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .card { padding: 32px; }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 4px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    a { color: #ffd166; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="spinner"></div>
+    <p id="msg">Connecting back to My Content Studio…</p>
+  </div>
+  <script>
+    // Forward TikTok's OAuth callback (code, state, etc.) to the local app.
+    var target = "http://localhost:3100/api/tiktok/callback" + window.location.search;
+    window.location.replace(target);
+    // Fallback message if the local app is not running.
+    setTimeout(function () {
+      document.getElementById("msg").innerHTML =
+        'If nothing happens, make sure the app is running on port 3100, then ' +
+        '<a href="' + target + '">click here</a>.';
+    }, 2500);
+  </script>
+</body>
+</html>
